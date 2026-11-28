@@ -633,14 +633,14 @@
           "version": "1.5",
           "date": "2026-11-11T21:50:28Z",
           "localizedDescription": "v1.5 s a big performance update. Games run smoother, stutter less and the no-JIT mode got a lot faster.\r\n\r\n## New\r\n- Frame generation, built from scratch in Metal (iOS 17.4+, no MetalFX needed). On by default. It pauses itself under heavy GPU load or heat. If you see artefacts, turn it off under Performance > Experimental.\r\n- The app is now available in 11 languages: German, French, Spanish, Italian, Brazilian Portuguese, Dutch, Russian, Japanese, Korean and Chinese (Simplified and Traditional).\r\n- Wii U game language setting (all 11 Wii U languages).\r\n- Graphic packs now update automatically on every app start (can be turned off in the graphic packs settings).\r\n- Breath of the Wild has FPS++ enabled by default.\r\n- 120 Hz on ProMotion iPhones.\r\n- Frame hitch telemetry in the EspressU report.\r\n\r\n## Improvements\r\n- Faster no-JIT interpreter. Auto now uses three CPU cores without JIT.\r\n- Async BC texture loading and direct BC3 transcoding.\r\n- Recently used textures stay in memory on memory warnings.\r\n- Fewer shader and pipeline compile stalls.\r\n- Faster loading of cached Metal pipelines at startup.\r\n- Lower Metal CPU overhead (batched copies and clears, reused resource bindings, GPU thread no longer polls).\r\n- Tidied up the Experimental settings.\r\n\r\n## Removed\r\n- Experimental Metal 4 output.",
-          "downloadURL": "https://github.com/EspressU/EspressU-Emu/releases/download/v1.5/EspressU-v1.5.ipa",
+          "downloadURL": "https://github.com/Amar-D3V/EspressU-Emu/releases/download/v1.5/EspressU-v1.5.ipa",
           "size": 31446393,
           "minOSVersion": "17.4"
         }
       ],
       "version": "1.5",
       "versionDate": "2026-11-11T21:50:28Z",
-      "downloadURL": "https://github.com/EspressU/EspressU-Emu/releases/download/v1.5/EspressU-v1.5.ipa",
+      "downloadURL": "https://github.com/Amar-D3V/EspressU-Emu/releases/download/v1.5/EspressU-v1.5.ipa",
       "size": 31446393,
       "_repo": "EspressU/EspressU-Emu",
       "_tag": "v1.5",
