@@ -655,20 +655,20 @@
       "iconURL": "https://github.com/ARMSX2.png",
       "versions": [
         {
-          "version": "0.0.4",
-          "date": "2026-11-22T18:51:36Z",
-          "localizedDescription": "## Graphics and memory\r\n\r\n**Faster frame submission.** MoltenVK now turns each frame into Metal work on its own thread instead of on the graphics thread, so the graphics thread spends almost no time submitting a frame. Framebuffers are now freed only after the GPU has finished with them, which this needed. Thanks to RewindBox, whose work led to this.\r\n\r\n**Freed textures give their memory back.** Large texture allocations now get memory of their own, which goes back to iOS when the texture is freed. Before, one texture still in use kept a whole 64 MB block, and One Piece held 2.3 GB of blocks for 643 MB of textures. Thanks to RewindBox, whose work led to this.\r\n\r\n**Upload buffer space comes back sooner.** The texture upload buffer gives back finished space after every full GPU wait, where it held it until the next frame and swapped in a new buffer instead.\r\n\r\n**No stall on the first new shader.** The shader compiler's one-time setup now happens at boot. It used to land in gameplay, on the first shader a game hadn't shown before. Thanks to RewindBox, whose work led to this.\r\n\r\n**Black Ops II weapon.** The weapon in your hands no longer draws with its triangles over each other.\r\n\r\n**Resolution scale below 100%.** Some copies between images ran a pixel past the edge and stopped the game with \"Verification failed\". They are now trimmed to fit.\r\n\r\n**Half-precision shader math from RPCS3.** Shaders now handle 16-bit floating point the way the PS3's GPU does, with RPCS3's newest fixes.\r\n\r\n## Faster\r\n\r\n**Short waits are the right length.** The timer scale was never set on iOS, so on phones whose counter runs at 1 GHz every short wait lasted about a 33rd of what was meant. It is now set before the emulator starts. Thanks to RewindBox, whose work led to this.\r\n\r\n**Less heat while SPU code compiles.** With Pause Game During SPU Compilation, every paused thread spun at full speed for the whole compile. Paused threads now sleep.\r\n\r\n**Loops move to compiled code sooner.** New SPU code runs in the interpreter while it compiles in the background. A loop that started just before its code was ready now switches to the compiled code as soon as it is done, where it stayed in the interpreter, ten to fifty times slower, until it ended.\r\n\r\n**SPU loops stay compiled.** Loops that branch back to their own program's start, which The Last of Us uses a lot, no longer go through the dispatcher on every pass.\r\n\r\n**No lock on every SPU memory transfer.** A leftover debug log took a global lock on every SPU memory transfer in games that use SPURS. It cost The Last of Us 3.3% of all SPU time.\r\n\r\n**Game updates keep compiled SPU code.** Installing a game update no longer compiles every SPU program again.\r\n\r\n## Games\r\n\r\n**The Last of Us.**\r\n- Its four busiest SPU programs now have hand-written ARM versions that give the same results. The heaviest, a shading filter, runs more than twice as fast.\r\n- RPCS3's recommended patches are on by default. They fix a crash and a softlock, help performance and let resolution scaling work.\r\n- A freeze where the game waits on a job list that nothing restarts is now detected and the list restarted.\r\n- The SPU compile pause stays on for every version of the game, since turning it off froze cold boots on the Mac.\r\n\r\n**Uncharted 3.** It uses the same job manager as The Last of Us and froze the same way. The same restart now covers it.\r\n\r\n**Killzone 3.** It now uses SPU Inline Interrupt Idioms, as on Android. It also gets Android 1.7's other per-game settings, and so does Ratchet & Clank: Tools of Destruction.\r\n\r\n**God of War III.** SPU writes that store back unchanged data no longer cost the other SPUs their reservations. Thanks to RewindBox, whose work led to this.\r\n\r\n## Library and storage\r\n\r\n**A games folder you can copy into.** Copy a game folder into Files › ARMSX3 › games and it shows in the library the next time you open ARMSX3, or straight away when you pull down to refresh.\r\n\r\n**Games no longer vanish from temporary folder",
-          "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.4/ARMSX3-0.0.4.ipa",
-          "size": 46267291,
+          "version": "0.0.5",
+          "date": "2026-12-01T19:09:36Z",
+          "localizedDescription": "## First boot and memory\r\n\r\n**Games with more than one executable boot sooner.** The first boot used to compile every executable on the disc, such as a multiplayer or Zombies build, before the game showed anything. Now the boot compiles only the executable being started, along with the game's libraries as before, and each of the others compiles the first time the game starts it. With two compile threads on a Mac, Call of Duty: Black Ops reached its first frame in 125 s instead of 335 s, Black Ops II in 147 s instead of 273 s and Ghosts in 98 s instead of 186 s.\r\n\r\n**The first multiplayer start takes longer.** The time those executables took moves to the first time you start them. On a fresh cache, starting multiplayer from the menu shows the game's loading screen while it compiles, about two minutes for Black Ops on a Mac. After that it starts at normal speed.\r\n\r\n**Less memory on 4 GB phones.** The first-boot compile now needs less memory on phones with 4 GB. On a Mac set up like such a phone, the most memory the compile used at once went down by about 560 MB in Red Dead Redemption and 520 MB in The Last of Us, and the first boot took about 3% longer. It has not been measured on a 4 GB phone yet. This is meant for first boots that iOS closed for using too much memory.\r\n\r\n**New compiler version.** The PPU and SPU compilers moved to LLVM 23, so each game compiles its caches again on its first boot after the update. On an iPhone 17 Pro Max that took about four minutes each in Black Ops III, Red Dead Redemption and Demon's Souls.\r\n\r\n## Faster\r\n\r\n**Fewer full stops for SPU stores.** With accurate SPU reservations on, an SPU store that changes one 16-byte piece of memory no longer stops every PPU thread while it commits. \r\n## Games\r\n\r\n**Far Cry 3 draws correctly.** Most of the screen used to be black with dark smeared tiles, and every character had black skin. The lighting pass wrote stale tiles over the lit image, a quirk of the phone's tile-based GPU. Skin textures arrived after the game had drawn with them, so Far Cry 3 now has MFC command shuffling on in its per-game settings. And some screen tiles picked up the wrong depth, which showed as a green box in the lower right corner and blocky edges when the camera moved. In the opening area on an iPhone 17 Pro Max, the cutscenes ran at 21 to 28 fps and gameplay at about 16 to 19 fps, measured before the two Far Cry 3 changes below.\r\n\r\n**Far Cry 3 waits less on the GPU.** It no longer waits for every occlusion check, which made the opening cutscene 22 to 29% faster on a Mac with no visible change. The effect on a phone has not been measured.\r\n\r\n**Far Cry 3 save states.** Loading a gameplay save state could freeze the game. On a Mac, 2 of 10 new saves froze on load before the fix and none of 10 after, and saves that had frozen before now load.\r\n\r\n**Red Dead Redemption.** It could crash about 35 seconds into the game on a fresh cache, with illegal instruction or unknown STOP code errors. On a Mac that happened in 3 of 3 boots before the fix and in none of 3 after, and a 7.5-minute boot on an iPhone ran clean.\r\n\r\n**Trails of Cold Steel.** Saving a state at the title screen no longer freezes the game.\r\n\r\n**Serious Sam 3 BFE.** The game no longer stops with a bus error while its menu level loads.\r\n\r\n## Stability\r\n\r\n**Save states in PPU-only games.** Games that run only on the PPU, such as GTA San Andreas, can save states again. Saving used to fail with \"failed to lock SPU threads execution\".\r\n\r\n**A vblank deadlock.** A deadlock between the vblank interrupt and the graphics thread could freeze some games. It is fixed.\r\n\r\n**Discs whose extras do not fit.** On a disc's first boot, ARMSX3 installs the extras in its PS3_EXTRA folder, such as demos. If one did not fit in the phone's free space, the game never booted and showed \"Failed to install packages\". God of War: Ascension has a 767 MB extra that did this. An extra that does not fit is now skipped and the game boots.\r\n\r\n**Save data.** Save",
+          "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
+          "size": 49793978,
           "minOSVersion": "17.4"
         }
       ],
-      "version": "0.0.4",
-      "versionDate": "2026-11-22T18:51:36Z",
-      "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.4/ARMSX3-0.0.4.ipa",
-      "size": 46267291,
+      "version": "0.0.5",
+      "versionDate": "2026-12-01T19:09:36Z",
+      "downloadURL": "https://github.com/ARMSX2/ARMSX3/releases/download/ios-0.0.5/ARMSX3-0.0.5.ipa",
+      "size": 49793978,
       "_repo": "ARMSX2/ARMSX3",
-      "_tag": "ios-0.0.4",
+      "_tag": "ios-0.0.5",
       "_origin": "ARMSX2/ARMSX3"
     },
     {
@@ -705,20 +705,20 @@
       "iconURL": "https://github.com/oledz-i.png",
       "versions": [
         {
-          "version": "1.6.2",
-          "date": "2026-11-25T14:06:58Z",
-          "localizedDescription": "New\n- Controls laid out like a PS Vita: HOME bottom left (where the PS button is), SELECT and START bottom right, nothing across the top of the game\n- HOME opens a new quick menu on both PS Vita and 3DS: pause, screenshot, rear touchpad, show or hide controls, edit layout, performance overlay and quit; on 3DS also save states, fast forward, swap screens, screen layout and the 3DS HOME button. A controller's Home/PS button opens it too\n- Trophies: every game's trophies in a Trophies bubble on the home screen (next to Content Manager), on each game's page and in the library menu, with a \"You have earned a trophy\" banner in game\n- 3DS: a new Comfort control layout (Settings › 3DS › Control layout) and a lighter look for every control; anyone who had moved controls keeps Classic\n- 3DS games start without JIT too, on the interpreter (slower), instead of being blocked\n- A first-run setup guide for new players: JIT, firmware, games and 3DS keys, controls\n- Report on GitHub (Settings › About): saves the problem report to Files and opens an issue with your device and the end of the log filled in\n- Siri and Shortcuts: \"Play <game> in Hinoki\"\n- Game compression for PS Vita and 3DS: games keep playing from the compressed files\n- In-app updater, favorites on the home screen and in the library\n- Advanced touch controls (optional): aim deadzone, mouse-style camera, macro touch spots, stick re-centring and zones, separate button moves\n- SideStore: signing expiry warning and \"Signed until\"\n\nPerformance and fixes\n- Fewer frame drops while a game builds new shaders (a new area, or the first run after an update)\n- 3DS: input sleeps while a menu is open, fast forward turns off when the phone gets hot, input capped at 60 Hz on 120 Hz screens\n- The home screen idles during games\n- Fixes for HUD textures, PS TV mode (now also per game), texture memory and changes since 1.6.0 that broke some games\n- Real-Vita kernel plugins are skipped instead of crashing\n- 3DS: ZL, ZR and the C-stick no longer stay on screen while a controller hides the rest\n- Translations for everything new\n\n## Install\n- **AltStore / SideStore:** add the source `https://raw.githubusercontent.com/oledz-i/Hinoki/main/dist/altstore/source.json` to get updates in-app.\n- **LiveContainer / TrollStore / other signers:** download `Hinoki-1.6.2.ipa` below.\n\nBuild 304, commit e4fc3bb.\n",
-          "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
-          "size": 26360992,
+          "version": "1.7.0",
+          "date": "2026-12-01T14:07:05Z",
+          "localizedDescription": "New\n- 3DS game settings: each 3DS game can have its own resolution, texture filter, shader options, New 3DS mode, region and CPU clock (the game's page › Game settings); anything left alone follows the 3DS settings\n- Resolutions up to 4K: PS Vita adds 2.5× and 4× (4K), 3DS goes up to 10× (9× is 4K), for a TV over AirPlay or a cable\n- Clear cache (Settings › Storage & files): removes shader caches, temporary files and leftovers of interrupted installs; games and saves are kept\n- SMAA screen filter for PS Vita games: cleaner edge smoothing than FXAA\n- 3DS: controller A B X Y by position (like a 3DS) or by letter (A is A)\n- Stronger game compression: compressed PS Vita and 3DS games take less space (games compressed before can be packed again smaller)\n- 3DS: play games straight from your own 3DS over Wi-Fi with Artic Base (+ › Play from your 3DS)\n- Save transfer: every PS Vita and 3DS save in one file you can AirDrop or keep in Files, and restore on another device (no iCloud needed)\n- Per-game touch layouts, and touch settings in the in-game menu\n- 3DS: sliding across the face buttons keeps the first one held; hold A to open the quick menu\n- Button mapping drawn as a clean console outline\n- When a game stops drawing for 25 seconds, Hinoki offers to quit and report, and the report says what the game was doing\n\nPerformance\n- Much faster CPU emulation in most PS Vita games: guest memory reads and writes now run directly (\"fastmem\") instead of through a function call each, which iOS builds were missing until now\n- Pipelines warm up at launch from the ones a game used before, so effects you've seen don't hitch again\n- The whole app and the 3DS core are built with link-time optimisation\n- Faster CPU emulation: the return stack buffer is back on, without the crash it used to cause\n- Less copying per draw for games that run with memory mapping off\n- No anisotropic filtering where it does nothing (textures without mipmaps)\n- Draws without any visible result are skipped, and each texture is checked once per frame instead of every time it's used\n- Fewer hitches while new shaders build\n- 3DS: fewer hitches when a game reaches new code (a course loading, a menu opening)\n- Phones with 4 GB of memory or less warm up fewer pipelines at launch, leaving more for the game\n\nFixes\n- Geometry no longer gets overwritten before the GPU has drawn it (stretched spikes and wrong textures in some 3D scenes)\n- Missing HUD in some games' 2D draws, and plugins that reported \"kubridge.skprx is not installed\"\n- Games that start through a launcher program boot their real game directly\n- Homebrew made with vitaGL that draws with a base vertex shows its models correctly\n- Other apps' audio no longer gets quieter or stops while you play\n- World thumbnails and other pictures a game copies from the screen are no longer black\n- 3DS: box art for compressed games\n- 3DS: cooling down when hot no longer saves the lower resolution as your setting\n- Up to date with the latest PS Vita and 3DS emulator fixes (graphics, shaders, kernel and system calls)\n- Translations for everything new\n\n## Install\n- **AltStore / SideStore:** add the source `https://raw.githubusercontent.com/oledz-i/Hinoki/main/dist/altstore/source.json` to get updates in-app.\n- **LiveContainer / TrollStore / other signers:** download `Hinoki-1.7.0.ipa` below.\n\nBuild 330, commit 884512d.\n",
+          "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.7.0/Hinoki-1.7.0.ipa",
+          "size": 26418124,
           "minOSVersion": "17.4"
         }
       ],
-      "version": "1.6.2",
-      "versionDate": "2026-11-25T14:06:58Z",
-      "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.6.2/Hinoki-1.6.2.ipa",
-      "size": 26360992,
+      "version": "1.7.0",
+      "versionDate": "2026-12-01T14:07:05Z",
+      "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v1.7.0/Hinoki-1.7.0.ipa",
+      "size": 26418124,
       "_repo": "oledz-i/Hinoki",
-      "_tag": "v1.6.2",
+      "_tag": "v1.7.0",
       "_origin": "oledz-i/Hinoki"
     },
     {
@@ -755,18 +755,18 @@
       "iconURL": "",
       "versions": [
         {
-          "version": "1.1",
+          "version": "1.2",
           "downloadURL": "https://andarium.net/andarium.ipa",
-          "size": 1248669708,
-          "date": "Sun, 22 Nov 2026 18:43:17 GMT",
+          "size": 1269242800,
+          "date": "Tue, 01 Dec 2026 14:57:42 GMT",
           "minOSVersion": "26.0"
         }
       ],
-      "version": "1.1",
+      "version": "1.2",
       "downloadURL": "https://andarium.net/andarium.ipa",
-      "size": 1248669708,
+      "size": 1269242800,
       "_url_key": "Andarium",
-      "_fingerprint": "\"0x8DF48C87974BDFE\"",
+      "_fingerprint": "\"0x8DF4FBB7349D791\"",
       "_origin": "Andarium"
     }
   ],
