@@ -49,6 +49,16 @@
       },
       "versions": [
         {
+          "version": "2.1.4",
+          "buildVersion": "29",
+          "date": "2026-12-07",
+          "localizedDescription": "Stremio 2.1.4 (build 29).",
+          "downloadURL": "https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa",
+          "size": 88270094,
+          "sha256": "9112e942a4ab493586941fd6e3b5a642655e2fd762b01101b09b902cec18251c",
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "2.1.3",
           "buildVersion": "28",
           "date": "2026-11-23",
@@ -169,11 +179,11 @@
           "minOSVersion": "13.0"
         }
       ],
-      "version": "2.1.3",
-      "versionDate": "2026-11-23",
-      "versionDescription": "Features\n\n- Redesigned toast notifications with adaptive layouts and Liquid Glass styling on supported systems.\n- Added dismissible toast cards with swipe gestures and stacked notifications.\n- Added in-app notifications and modals with artwork and action buttons.\n\nFixes\n\n- Dialogs now appear one at a time, preventing announcements, profile selection, subtitle prompts and add-on confirmations from conflicting.\n- Preserved rounded-button styling on Mac, including Liquid Glass effects on supported versions and custom backgrounds on macOS 12.",
-      "downloadURL": "https://dl.strem.io/apple/2.1.3b28/ios/stremio_iOS.ipa",
-      "size": 88297123,
+      "version": "2.1.4",
+      "versionDate": "2026-12-07",
+      "versionDescription": "Stremio 2.1.4 (build 29).",
+      "downloadURL": "https://dl.strem.io/apple/2.1.4b29/ios/stremio_iOS.ipa",
+      "size": 88270094,
       "minOSVersion": "15.0",
       "screenshotURLs": [
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6a/ee/19/6aee194d-7b33-aaab-b3bf-64b9773e6120/login.png/1242x2688ss.jpg",
@@ -705,20 +715,20 @@
       "iconURL": "https://github.com/oledz-i.png",
       "versions": [
         {
-          "version": "2.0.0",
-          "date": "2026-12-05T21:52:36Z",
-          "localizedDescription": "Hinoki 2.0 is the biggest update yet. PS Vita games get save states and frame generation, the 3DS gets a native Metal renderer, both get MetalFX, and there's live translation, new themes, instant replay, new ways to control games, Handoff and a lot more.\n\n## Highlights\n- **Save states for PS Vita games (experimental).** Save at any moment and come back to it later\n- **A smoother 3DS.** A native Metal renderer built for Apple GPUs, with frames timed to your screen\n- **Frame generation on PS Vita and 3DS.** 30 FPS games can be shown at 60, and they now stay at 60\n- **MetalFX upscaling** on both, for a sharper picture\n- **Live translation and Translate screen.** Play games in languages you don't read\n- **Two new themes, Sunflower Fields and Forest Glade**, plus 7 shape themes and new menu music\n- **Instant replay, Handoff, Spotlight, turbo and sticky buttons, game speed, controls per game**, and more below\n\n## Save states (PS Vita, experimental)\n- Save and load from the game menu: six slots per game, a quick save and quick load, and **Undo load** (the moment before your last load is kept, so a wrong load can be undone)\n- **Save & Quit** leaves a checkpoint you can resume from the next time you start the game\n- Each slot shows a picture of the moment, when it was saved and its size. A game's settings list its states, so you can start the game from one, export a state file or delete one\n- A state holds the whole game: memory, threads, graphics, audio (including games that use the NGS audio engine), open files, input and display. Loading starts the game again and restores the state in place of its start, so a running game is never patched mid-play\n- If something can't be saved yet (a video playing, an online connection, a system dialog or the keyboard), Hinoki says why instead of writing a broken state\n- States can stop working after an update of Hinoki or of the game, so keep saving in the game too\n- Builds on the experimental quick states of Vita3K Enhanced (Unofficial) by mohawku-bit\n\n## A smoother 3DS\n- **Native Metal renderer** (Settings › 3DS › Renderer, or per game), from Neroli by JMillz269, written for Apple GPUs with no Vulkan layer in between\n- **Display sync:** frames are made in step with your screen, so 30 FPS games hold a steady 30 and the frame limiter lines up with the display's refresh\n- The renderer's speed options are on by default: fast shader math and lighting, hidden surface removal, vertex reuse, a texture pool, quicker depth readback, and frames held back while a shader builds instead of drawing half-finished. If a game draws something wrong, turn off **Fast shader math** for that game\n- **Frame generation** with Apple's low-latency frame interpolation (iOS 26): off, for games under 40 FPS, or for every game. The size adapts, and it pauses by itself when the device can't keep up. The model now loads in the background, so starting a game doesn't freeze for it\n- **MetalFX upscaling** of the 3DS screens\n- **Stereoscopic 3D:** side by side for AR glasses and 3D TVs, anaglyph and Cardboard VR, with a depth slider. The second eye is only drawn while 3D is on\n- **Camera and microphone** for the games that use them (the audio session only records while a game listens)\n- **Slow motion** (half speed) next to fast forward\n- 3DS core updated to Azahar 2127.1\n\n## Frame generation\n- **PS Vita (experimental, per game):** an in-between frame for 30 FPS games, so they can be shown at 60. Turn it on in a game's settings or from the game menu. When a game settles at 30 FPS, Hinoki tells you once that this is there\n- **It holds 60.** When an in-between frame can't be made in time, the game's own frame is shown in its slot, and still scenes keep every slot. The rate stays at 60 (59 at worst) instead of dipping\n- **Continuous mode** makes an in-between frame for every game frame at any pace and keeps going while the phone is warm. **Adaptive mode** only switches on after a steady 30-ish pace and only switches off after a long run",
-          "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v2.0.0/Hinoki-2.0.0.ipa",
-          "size": 27752451,
-          "minOSVersion": "16.0"
+          "version": "2.0.1",
+          "date": "2026-12-07T13:22:30Z",
+          "localizedDescription": "Hinoki 2.0.1 brings iOS 15 support, 3DS online play, 3DS on a TV, 3DS rewind, custom PS Vita themes and a store for recompiled ports, along with a more reliable JIT and a round of fixes.\n\n## New\n- **iOS 15 support (experimental):** Hinoki now installs on iOS 15.0 and later. Siri and Shortcuts still need iOS 16\n- **3DS online play:** host or join a multiplayer room for games that use local wireless, with a player list and chat (Settings › 3DS and the game menu). These are the same rooms that Azahar and Citra players use\n- **3DS on a TV:** the top screen goes to the TV and the touch screen stays on the phone\n- **3DS rewind** (off by default): go back to a moment from the last few minutes from the game menu. It takes a moment every 10, 20 or 30 seconds, pauses when memory is short and is off in online rooms\n- **Custom PS Vita themes:** import a theme made for modded Vitas, or get one from the community theme library in the app (Settings › Appearance and the home screen's Themes)\n- **Recomp store:** recompiled, decompiled and PS Vita ports, with search and filters. Each port says which game files you need from your own copy. Hinoki provides no game files\n- **3DS system language,** set for all games or per game\n- **3DS controller shortcuts** like on PS Vita: hold Select + Start for the menu, and Select + L / Select + R for quick save and load\n- **3DS Add to Home Screen** on a game's page\n- **DualSense:** the light bar takes on the system colour and the triggers give a light click in games (optional)\n- **Settings sync** through the cloud saves folder (opt-in)\n- Updates, DLC, saves, cheats and patches can be installed from a game's own page\n- A sectioned quick menu, and game speed that works\n\n## JIT\n- JIT keeps trying until it's ready: Hinoki watches for a debugger the whole time it's open and retries a setup that failed while the debugger is still attached\n- StikDebug is asked the way its integration guide describes. Devices with TXM now get the right script, so JIT no longer waits for a script that never arrives\n- JIT doctor: in LiveContainer, it tells you to turn on \"Use LiveContainer's Bundle ID\"\n\n## Stability\n- **Logs can't grow out of control:** a log now stops at 64 MB, and large logs from older versions are trimmed at launch\n- **GPU recovery:** when High accuracy makes the GPU fail or a game freeze, Hinoki turns High accuracy off for that game and tells you. A game's built-in fixes are kept when this happens\n- Play-time memory and texture cache behaviour from 1.7.1 is back where 2.0 had made loading slower and caused lag\n- RAM helpers step in when the app nears iOS's memory limit\n- Fixed: a mid-game crash in Core Animation, a crash when starting a game again in the same session, and a crash in keyboard handling\n- Fixed: controls and saving after loading a save state\n- 3DS: fixed a hang when audio stops; crashes now leave a trace in the log\n- 3DS: leaving an online room can no longer freeze the game\n- Mods for PS Vita games go into the game's own folder, whatever folder the zip wraps them in\n- More games added to the game fixes list\n- The 3DS clock boost keeps games closer to 60 FPS, and the performance overlay is lighter\n- Everything new is translated into German, Spanish, French, Italian, Japanese, Portuguese (Brazil) and Simplified Chinese\n\n## Install\n- **AltStore / SideStore:** add the source `https://raw.githubusercontent.com/oledz-i/Hinoki/main/dist/altstore/source.json` to get updates in-app.\n- **LiveContainer / TrollStore / other signers:** download `Hinoki-2.0.1.ipa` below.\n\nBuild 448, commit 2f4ddd0.\n",
+          "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v2.0.1/Hinoki-2.0.1.ipa",
+          "size": 28253477,
+          "minOSVersion": "15.0"
         }
       ],
-      "version": "2.0.0",
-      "versionDate": "2026-12-05T21:52:36Z",
-      "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v2.0.0/Hinoki-2.0.0.ipa",
-      "size": 27752451,
+      "version": "2.0.1",
+      "versionDate": "2026-12-07T13:22:30Z",
+      "downloadURL": "https://github.com/oledz-i/Hinoki/releases/download/v2.0.1/Hinoki-2.0.1.ipa",
+      "size": 28253477,
       "_repo": "oledz-i/Hinoki",
-      "_tag": "v2.0.0",
+      "_tag": "v2.0.1",
       "_origin": "oledz-i/Hinoki"
     },
     {
