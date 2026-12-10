@@ -374,11 +374,11 @@
       },
       "versions": [
         {
-          "version": "3.2.2",
-          "date": "2026-11-08",
-          "localizedDescription": "- Fix Utsuro, Henge, and \"MeloCafe\"\n\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.2.1...3.2.2",
-          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
-          "size": 16924687,
+          "version": "3.3.0",
+          "date": "2026-12-10",
+          "localizedDescription": "- Migrate off LocalDevVPN\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\nFull Changelog: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.3.0/StikDebug-3.3.0.ipa",
+          "size": 17353262,
           "minOSVersion": "17.4"
         }
       ],
