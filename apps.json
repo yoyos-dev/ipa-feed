@@ -755,18 +755,18 @@
       "iconURL": "",
       "versions": [
         {
-          "version": "1.2",
+          "version": "1.3",
           "downloadURL": "https://andarium.net/andarium.ipa",
-          "size": 1269242800,
-          "date": "Tue, 01 Dec 2026 14:57:42 GMT",
+          "size": 1274099672,
+          "date": "Tue, 15 Dec 2026 00:10:00 GMT",
           "minOSVersion": "26.0"
         }
       ],
-      "version": "1.2",
+      "version": "1.3",
       "downloadURL": "https://andarium.net/andarium.ipa",
-      "size": 1269242800,
+      "size": 1274099672,
       "_url_key": "Andarium",
-      "_fingerprint": "\"0x8DF4FBB7349D791\"",
+      "_fingerprint": "\"0x8DF5A3FC2EA48FC\"",
       "_origin": "Andarium"
     }
   ],
