@@ -210,6 +210,15 @@
       ],
       "versions": [
         {
+          "version": "2.0.4",
+          "buildVersion": "2.0.4.0",
+          "date": "2026-12-18T00:11:13Z",
+          "localizedDescription": "Player-facing:\n\n- Added: Infinite Epona stamina cheat. (PR: https://github.com/TwilitRealm/dusklight/pull/2644)\n- Added: Setting to disable hit stun freeze frames (PR: https://github.com/TwilitRealm/dusklight/pull/2697)\n- Added: Setting to disable culling objects by distance (Commit: https://github.com/TwilitRealm/dusklight/commit/cc279a3f3098c91caedced0031e3462bdfa2373b)\n- Fixed: Crash when entering Malo Mart after completing the side-quest (PR: https://github.com/TwilitRealm/dusklight/pull/2867)\n- Fixed: Crash for people in certain time zones. (PR: https://github.com/TwilitRealm/dusklight/pull/2868, Aurora PR: https://github.com/encounter/aurora/pull/292)\n\nDevelopers/mod API:\n\n- Fixed: audio_res music sample wave replacements not working. (PR: https://github.com/TwilitRealm/dusklight/pull/2671)\n- Changed: We now compile against C++23. (PR: https://github.com/TwilitRealm/dusklight/pull/2705)\n- Fixed: Compile warning from lacking delete overload for placement new (PR: https://github.com/TwilitRealm/dusklight/pull/2724)\n- Fixed: Random spelling fix (PR: https://github.com/TwilitRealm/dusklight/pull/2764)\n- Fixed: Fix Apple builds due to SDK version issues (PR: https://github.com/TwilitRealm/dusklight/pull/2755)\n- Fixed: Skip LOAD_COPYDATE as it produced a warning on some discs (PR: https://github.com/TwilitRealm/dusklight/pull/2741)\n- Changed: Disable Sentry crash reporting in release builds (PR: https://github.com/TwilitRealm/dusklight/pull/2838)\n- Changed: Modding documentation now lives at a new site: https://docs.twilitrealm.dev (PR: https://github.com/TwilitRealm/dusklight/pull/2859)\n- Fixed: Android build (PR: https://github.com/TwilitRealm/dusklight/pull/2870)\n- Changed: Endian helpers now rely on C++23 std::byteswap (PR: https://github.com/TwilitRealm/dusklight/pull/2706)\n\nThanks to all contributors:\n\n- @GiorgioMendieta\n- @PJB3005\n- @SuperDude88\n- @TakaRikka\n\nFull history: https://github.com/TwilitRealm/dusklight/compare/v2.0.3...v2.0.4",
+          "downloadURL": "https://github.com/TwilitRealm/dusklight/releases/download/v2.0.4/Dusklight-v2.0.4-ios-arm64.ipa",
+          "size": 37094188,
+          "minOSVersion": "14.0"
+        },
+        {
           "version": "2.0.3",
           "buildVersion": "2.0.3.0",
           "date": "2026-09-30T07:06:44Z",
